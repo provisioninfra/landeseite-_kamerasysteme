@@ -125,14 +125,24 @@ Veröffentlichung, und wo sie verlinkt wird (Vorschlag: Footer-Liste „Leistung
 
 ## 5. Prüfung
 
-Stand 03.12.2026, 22:20 UTC (Zwischenstand, die Schema-Runde läuft noch):
+Stand 03.12.2026, 23:30 UTC (abgeschlossen):
 
-- Titel, Meta-Beschreibung und Social-Titel auf Startseite, Lüneburg, Bad Bodenteich, Kamerasysteme und einem Ratgeber-Artikel
-  im ausgelieferten HTML geprüft: neue Werte sichtbar, Caches geleert.
-- Alt-Texte von Türgriff und Deutschlandkarte auf der Startseite im HTML geprüft: neue Werte sichtbar.
-- Entwurf 5797: Vorschau als Desktop (1440 px) und Handy (390 px) fotografiert; drei JSON-LD-Blöcke (Yoast-Graph, Widget,
+- **Yoast-Felder:** alle 27 Seiten über den Massenbearbeitungs-Editor geschrieben (Titel, Meta-Beschreibung, Fokus-Keyphrase,
+  Social-Titel und -Beschreibung). Im ausgelieferten HTML geprüft (Startseite, Lüneburg, Bad Bodenteich, Kamerasysteme, ein
+  Ratgeber-Artikel): `<title>`, Meta-Beschreibung und og:title wie geplant, Caches geleert. Bestandsaufnahme danach
+  (`seo/seo_bestand.py`, 31 Sitemap-Seiten): 24 von 27 Inhaltsseiten haben „Sicherheitsfirma“ im Seitentitel (die drei
+  Ratgeber-Artikel behalten absichtlich ihre Frage-Titel), 27 von 27 in der Meta-Beschreibung. Alle H1 unverändert; die
+  Wortzahlen des Inventars weichen um 1–2 ab, weil es `<title>` und Alt-Texte mitzählt, der sichtbare Text ist unberührt.
+- **Alt-Texte:** 8 Mediendateien per REST gesetzt; Türgriff und Deutschlandkarte auf der Startseite im HTML geprüft.
+- **Schema-Runde** (`wp/schema_runde.sh`, 22:02–23:06 UTC): je Seite frischer Export → `tools/schema_sicherheitsfirma.py`
+  → strenge Prüfung (nur ein HTML-Widget geändert, darin nur `description`/`knowsAbout` des LocalBusiness-Knotens) →
+  Sperre auf `modified_gmt` → Speichern → WP Rocket (type=all) und Varnish leeren. 27/27 gespeichert, 0 Seitenfehler.
+  Live-Prüfung (`seo/schema_live_check.py`): 27/27 Seiten liefern den LocalBusiness-Knoten mit `description` und
+  `knowsAbout`, JSON gültig, je drei JSON-LD-Blöcke (Yoast-Graph, Widget, Akkordeon-FAQ; `/ratgeber/` ohne Akkordeon zwei).
+- **Cache-404-Prüfung** nach den Speicherläufen (`seo/cache_css_404.py`, 31 Sitemap-Seiten mit Desktop- und Handy-UA):
+  186 verlinkte Cache-/Seiten-CSS-Dateien, alle HTTP 200, keine Fehler.
+- **Entwurf 5797:** Vorschau als Desktop (1440 px) und Handy (390 px) fotografiert; drei JSON-LD-Blöcke (Yoast-Graph, Widget,
   Akkordeon-FAQ) gültig, `<title>` und Meta-Beschreibung wie geplant, robots „index, follow“ (greift erst nach Veröffentlichung).
-- Schema-Runde über die 27 Inhaltsseiten: Ergebnis wird hier nachgetragen.
 
 ## Werkzeuge
 

@@ -1537,3 +1537,39 @@ Elementor-Speichern beide Caches leeren (die Kettenskripte tun das jetzt), danac
 Bildschirm 1920 px: Footer-Zeile mit den sieben Punkten und Aufklapp-Pfeilen; Handy 390 px: flache Liste (Gruppen-
 überschriften ausgeblendet, Unterpunkte als Zeilen) wie auf der Startseite; Kopfmenü auf Celle ohne JavaScript-Fehler,
 Gruppen klappbar.
+
+## SEO „Sicherheitsfirma“: unsichtbare Felder auf 27 Seiten, Entwurf /sicherheitsfirma/ (03.12.2026)
+
+**Auftrag und Entscheidungen** (Rückfragen 03.12.): Alle Inhaltsseiten auf „Sicherheitsfirma“ und das Technik-Umfeld
+(Sicherheitsunternehmen, Sicherheitstechnik, Sicherheitslösungen/-systeme für Unternehmen) ausrichten, immer mit Bezug auf die
+üblichen Standorte. Nur unsichtbare Felder (Seitentitel, Meta-Beschreibungen, Alt-Texte, Strukturdaten), keine Überschrift
+und kein sichtbarer Text geändert; Abgrenzung „Technik, kein Wachdienst“; für die Suchabsicht eine neue Seite
+`/sicherheitsfirma/` als Entwurf. Einzelheiten und alle Alt/Neu-Werte in `SEO-SICHERHEITSFIRMA.md`.
+
+**Yoast (REST des Massenbearbeitungs-Editors):** 27 Seiten (Start, Zutritt, Kamera, Schlachthöfe, Standorte, mechanische
+Schließanlagen, Schließsysteme, Hausverwaltung, Ratgeber, drei Artikel, 15 Ortsseiten): Titel, Meta-Beschreibung,
+Fokus-Keyphrase, Social-Titel/-Beschreibung. Titelbreite mit Schriftmessung (~600 px) und Meta-Länge (≤ 155 Zeichen) vor dem
+Schreiben geprüft. Die drei Ratgeber-Artikel behalten ihre Frage-Titel, der Begriff steht dort in der Meta-Beschreibung.
+Live geprüft: `<title>`, Meta-Beschreibung, og:title. Inventar danach: 24/27 Titel und 27/27 Meta-Beschreibungen mit dem
+Begriff, alle H1 unverändert. Alt-Texte: 8 Mediendateien (u. a. Türgriff und Deutschlandkarte der Startseite).
+
+**Strukturdaten (`tools/schema_sicherheitsfirma.py`, Kette `wp/schema_runde.sh`):** Der LocalBusiness-Knoten im
+JSON-LD-HTML-Widget jeder Seite bekommt `description` (Sicherheitsfirma für Sicherheitstechnik in {Ort} und Umgebung …, kein
+Wachdienst) und `knowsAbout` (sechs Fachgebiete). Je Seite frischer Export → Werkzeug → strenge Prüfung (nur ein Widget, darin
+nur diese zwei Felder) → Sperre auf `modified_gmt` → Speichern → WP Rocket (type=all) und Varnish leeren (Regel vom 20.11.).
+27/27 gespeichert 22:02–23:06 UTC, 0 Seitenfehler; Live-Prüfung 27/27 (Knoten mit beiden Feldern, JSON gültig). Befund dabei:
+Das Essential-Addons-Akkordeon gibt auf den Seiten mit FAQ bereits einen eigenen FAQPage-Block aus – die neue Seite bekommt
+deshalb keinen zweiten FAQPage-Knoten im Widget (Doppelung wäre ein Fehler in der Rich-Result-Prüfung).
+
+**Neue Seite 5797 `/sicherheitsfirma/` (Entwurf, `tools/sicherheitsfirma_seite.py`):** aus dem Export der Standorte-Seite
+gebaut (gleiche Abschnitte, Animationen, Formatierungen), Texte in den vorhandenen Widgets getauscht, 15 Ortszeilen mit
+Link „Sicherheitsfirma {Ort}“, FAQ-Akkordeon mit sechs Fragen, Schema (LocalBusiness, WebPage, drei Service-Knoten,
+ItemList der Ortsseiten), Yoast-Felder gesetzt. Nicht veröffentlicht, in keinem Menü; Vorschau als Desktop und Handy
+fotografiert und dem Kunden zur Freigabe geschickt. Offen: Freigabe der Texte, Veröffentlichung, Verlinkung (Vorschlag:
+Footer-Liste „Leistungen“ und Standorte-Seite).
+
+**Cache-404-Prüfung 23:15 UTC** (`seo/cache_css_404.py`, 31 Sitemap-Seiten, Desktop- und Handy-UA): 186 verlinkte
+Cache-/Seiten-CSS-Dateien, alle HTTP 200, keine Fehler. **Abstimmung:** Die Parallelsitzung hat während der Speicherläufe
+nicht gespeichert und den Entwurf 5797 nicht angefasst; ihr wurde (nur gelesen, REST) ein Befund zu den Gravity-Forms-
+Bestätigungen übergeben: Die HQ-Bestätigungen der Formulare 2, 4 und 6 leiten auf die Seiten „Termin Gebucht“ (823/4392),
+die Standard-Bestätigungen auf die Terminseiten (3617/4391) – zu prüfen, ob das so gewollt ist; keine Test-Absendungen.
