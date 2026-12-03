@@ -95,6 +95,12 @@ Speicherweg des Elementor-Editors gespeichert. Alle Texte sind native Elementor-
 - `elementor/startseite-sicherung-2026-10-26.json` – Sicherung der Startseite vor dieser Änderung (Elementor-Export, 23 Abschnitte)
 - `elementor/startseite-mit-link.elements.json` – Startseite mit Teaser und Footer-Zeile (Stand, der in WordPress gespeichert ist)
 
+- `SEO-SICHERHEITSFIRMA.md` – Suchmaschinen-Optimierung auf „Sicherheitsfirma“ (03.12.2026): Entscheidungen des Kunden, neue Seitentitel und
+  Meta-Beschreibungen aller 27 Inhaltsseiten, Alt-Texte, Ergänzung der Strukturdaten, Entwurf der neuen Seite `/sicherheitsfirma/` (ID 5797)
+- `tools/schema_sicherheitsfirma.py` – ergänzt im JSON-LD-Widget einer Seite description/knowsAbout des LocalBusiness-Knotens (idempotent)
+- `tools/sicherheitsfirma_seite.py` – baut die Seite „Sicherheitsfirma in Norddeutschland“ aus einem frischen Export der Standorte-Seite (5368)
+- `elementor/seo/sicherheitsfirma-2026-12.json` – gesetzte Yoast-Felder (Titel, Meta-Beschreibung) je Seiten-ID und die neuen Alt-Texte
+- `elementor/sicherheitsfirma-seite.elements.json` – Elemente + Seiteneinstellungen des Entwurfs (Stand, der in WordPress gespeichert ist)
 Neu erzeugen: `python3 tools/build_from_homepage.py` (Kamera-Seite), `python3 tools/startseite_link.py` (Startseite). Die Schritte bis zur Veröffentlichung stehen in
 `ANLEITUNG-WORDPRESS.md`.
 
