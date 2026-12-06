@@ -1,0 +1,192 @@
+{
+ "stand": "2026-12-06, 21:16 UTC",
+ "hinweis": "Yoast-Felder nach der Runde „Sicherheitstechnik“ (Paket der Parallelsitzung: Branch claude/kind-mendel-syekxj, Commit c20b1e5, Ordner neue-seiten/seo-sicherheitstechnik/). Ersetzt die Titel aus sicherheitsfirma-2026-12.json. seo_title null = Titel unverändert gelassen (nur Beschreibung gesetzt). Social-Titel und -Beschreibung wurden auf dieselben Werte gesetzt. Fokus-Keyphrasen blieben wie zuvor leer.",
+ "seiten": {
+  "4496": {
+   "url": "/lueneburg/",
+   "seo_title": "Sicherheitstechnik Lüneburg: Schließanlagen & Kameras",
+   "meta_description": "Sicherheitstechnik in Lüneburg von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung für Betriebe in Hansestadt und Landkreis.",
+   "gespeichert": true
+  },
+  "4605": {
+   "url": "/uelzen/",
+   "seo_title": "Sicherheitstechnik Uelzen: Schließanlagen & Videoüberwachung",
+   "meta_description": "Sicherheitstechnik in Uelzen von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung in der Kreisstadt, direkt vor unserer Haustür.",
+   "gespeichert": true
+  },
+  "4735": {
+   "url": "/bad-bevensen/",
+   "seo_title": "Sicherheitstechnik Bad Bevensen: Schließanlagen & Kameras",
+   "meta_description": "Sicherheitstechnik in Bad Bevensen von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung direkt vom Firmensitz in der Kurstadt.",
+   "gespeichert": true
+  },
+  "4739": {
+   "url": "/bad-bodenteich/",
+   "seo_title": "Sicherheitstechnik Bad Bodenteich: Schließanlagen & Kameras",
+   "meta_description": "Sicherheitstechnik in Bad Bodenteich von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung im Süden des Landkreises Uelzen.",
+   "gespeichert": true
+  },
+  "4743": {
+   "url": "/bienenbuettel/",
+   "seo_title": "Sicherheitstechnik Bienenbüttel: Schließanlagen & Kameras",
+   "meta_description": "Sicherheitstechnik in Bienenbüttel von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung aus dem Nachbarort Bad Bevensen.",
+   "gespeichert": true
+  },
+  "4747": {
+   "url": "/bleckede/",
+   "seo_title": "Sicherheitstechnik Bleckede: Schließanlagen & Kameras",
+   "meta_description": "Sicherheitstechnik in Bleckede von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung an der Elbe, für Ferienhaus, Hof und Halle.",
+   "gespeichert": true
+  },
+  "4751": {
+   "url": "/celle/",
+   "seo_title": "Sicherheitstechnik Celle: Schließanlagen & Videoüberwachung",
+   "meta_description": "Sicherheitstechnik in Celle von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung vom Fachwerkhaus bis zur Produktionshalle.",
+   "gespeichert": true
+  },
+  "4755": {
+   "url": "/dannenberg/",
+   "seo_title": "Sicherheitstechnik Dannenberg: Schließanlagen & Kameras",
+   "meta_description": "Sicherheitstechnik in Dannenberg von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung in Dannenberg (Elbe) und der Elbtalaue.",
+   "gespeichert": true
+  },
+  "4759": {
+   "url": "/ebstorf/",
+   "seo_title": "Sicherheitstechnik Ebstorf: Schließanlagen & Kameras",
+   "meta_description": "Sicherheitstechnik in Ebstorf von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung für Betriebe und Vereine im Klosterflecken.",
+   "gespeichert": true
+  },
+  "4763": {
+   "url": "/gifhorn/",
+   "seo_title": "Sicherheitstechnik Gifhorn: Schließanlagen & Kameras",
+   "meta_description": "Sicherheitstechnik in Gifhorn von der Sicherheitsfirma ProVision Infra: Schließanlagen mit Zutrittskontrolle und Videoüberwachung im ganzen Landkreis Gifhorn.",
+   "gespeichert": true
+  },
+  "4767": {
+   "url": "/hitzacker/",
+   "seo_title": "Sicherheitstechnik Hitzacker: Schließanlagen & Kameras",
+   "meta_description": "Sicherheitstechnik in Hitzacker von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung für Hotel, Ferienwohnung und Praxis.",
+   "gespeichert": true
+  },
+  "4771": {
+   "url": "/luechow/",
+   "seo_title": "Sicherheitstechnik Lüchow: Schließanlagen & Videoüberwachung",
+   "meta_description": "Sicherheitstechnik in Lüchow von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung in der Kreisstadt und im ganzen Wendland.",
+   "gespeichert": true
+  },
+  "4775": {
+   "url": "/wieren/",
+   "seo_title": "Sicherheitstechnik Wieren: Schließanlagen & Videoüberwachung",
+   "meta_description": "Sicherheitstechnik in Wieren von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung in Wieren und der Gemeinde Wrestedt.",
+   "gespeichert": true
+  },
+  "4779": {
+   "url": "/winsen-luhe/",
+   "seo_title": "Sicherheitstechnik Winsen (Luhe): Schließanlagen & Kameras",
+   "meta_description": "Sicherheitstechnik in Winsen (Luhe) von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung für Logistik und Gewerbe bei Hamburg.",
+   "gespeichert": true
+  },
+  "4783": {
+   "url": "/wittingen/",
+   "seo_title": "Sicherheitstechnik Wittingen: Schließanlagen & Kameras",
+   "meta_description": "Sicherheitstechnik in Wittingen von der Sicherheitsfirma ProVision Infra: Schließanlagen und Videoüberwachung im Nordkreis Gifhorn für Hof und Gewerbe.",
+   "gespeichert": true
+  },
+  "31": {
+   "url": "/",
+   "seo_title": "Sicherheitstechnik Norddeutschland: Digitale Schließanlagen",
+   "meta_description": "Sicherheitstechnik zwischen Hamburg und Hannover: ProVision Infra plant, installiert und betreut digitale Schließanlagen für dein Unternehmen vor Ort.",
+   "gespeichert": true
+  },
+  "3316": {
+   "url": "/zutrittssystem/",
+   "seo_title": "Zutrittskontrolle & elektronische Schließanlage für Firmen",
+   "meta_description": "Elektronische Schließanlage mit Zutrittskontrolle per Transponder oder App: ProVision Infra plant, installiert und betreut deine Sicherheitstechnik im Norden.",
+   "gespeichert": true
+  },
+  "4313": {
+   "url": "/kamerasysteme/",
+   "seo_title": "Videoüberwachung für Unternehmen | Sicherheitstechnik Nord",
+   "meta_description": "Videoüberwachung für Unternehmen vom Fachbetrieb für Sicherheitstechnik ProVision Infra: DSGVO-konforme Kameras mit Alarm aufs Handy, Montage im Norden.",
+   "gespeichert": true
+  },
+  "4870": {
+   "url": "/videoueberwachung-schlachthoefe/",
+   "seo_title": "Videoüberwachung Schlachthof nach § 4d TierSchG",
+   "meta_description": "Kamerapflicht ab 2027: Sicherheitstechnik nach § 4d TierSchG. ProVision Infra installiert Videoüberwachung mit Zeitstempel und 30 Tagen Speicherung.",
+   "gespeichert": true
+  },
+  "5364": {
+   "url": "/mechanische-schliessanlagen/",
+   "seo_title": "Mechanische Schließanlagen für Firmen | Sicherheitstechnik",
+   "meta_description": "Mechanische Schließanlagen von EVVA mit Sicherungskarte: ProVision Infra plant, montiert und betreut deine Sicherheitstechnik für Betriebe in Norddeutschland.",
+   "gespeichert": true
+  },
+  "5375": {
+   "url": "/schliesssysteme/",
+   "seo_title": "Schließsysteme für Firmen im Vergleich | Sicherheitstechnik",
+   "meta_description": "EVVA AirKey, Xesar, SimonsVoss, NUKI, Keyota und Keyrent im Vergleich: Welche Sicherheitstechnik zu deinem Betrieb passt, erklärt ProVision Infra.",
+   "gespeichert": true
+  },
+  "5379": {
+   "url": "/schliessanlage-hausverwaltung/",
+   "seo_title": "Schließanlage Mehrfamilienhaus | Sicherheitstechnik",
+   "meta_description": "Schließanlage fürs Mehrfamilienhaus: Der Fachbetrieb für Sicherheitstechnik ProVision Infra plant Schließplan und Umbau, Mieterwechsel ohne Zylindertausch.",
+   "gespeichert": true
+  },
+  "5368": {
+   "url": "/standorte/",
+   "seo_title": "Sicherheitstechnik in Norddeutschland: Alle Standorte",
+   "meta_description": "Sicherheitstechnik aus Bad Bevensen: Schließanlagen und Videoüberwachung in Lüneburg, Uelzen, Celle, Winsen, im Wendland und ganz Norddeutschland. Alle Orte.",
+   "gespeichert": true
+  },
+  "5383": {
+   "url": "/ratgeber/",
+   "seo_title": "Ratgeber Sicherheitstechnik für Unternehmen",
+   "meta_description": "Ratgeber Sicherheitstechnik von ProVision Infra: Antworten zu Schließanlagen, elektronischen Zylindern, Zutrittskontrolle, Videoüberwachung, Recht und Kosten.",
+   "gespeichert": true
+  },
+  "5387": {
+   "url": "/ratgeber/videoueberwachung-firmengelaende/",
+   "seo_title": "Videoüberwachung Firmengelände: Was ist erlaubt? (DSGVO)",
+   "meta_description": "Darf ich mein Firmengelände per Kamera überwachen? Rechtsgrundlage, Hinweisschild und Betriebsrat im Leitfaden des Fachbetriebs für Sicherheitstechnik.",
+   "gespeichert": true
+  },
+  "5391": {
+   "url": "/ratgeber/schluessel-verloren-unternehmen/",
+   "seo_title": "Schlüssel verloren in der Firma: Wer haftet, was tun?",
+   "meta_description": "Firmenschlüssel verloren? Was zu tun ist, wer haftet und was der Austausch kostet. Mit Tipps zur Vorbeugung vom Fachbetrieb für Sicherheitstechnik.",
+   "gespeichert": true
+  },
+  "5395": {
+   "url": "/ratgeber/elektronischen-schliesszylinder-nachruesten/",
+   "seo_title": "Elektronischen Schließzylinder nachrüsten: So geht’s",
+   "meta_description": "Elektronischen Zylinder nachrüsten und Zutrittskontrolle an der Tür einrichten: was du prüfen musst, welche Varianten es gibt und wie die Umrüstung abläuft.",
+   "gespeichert": true
+  },
+  "4408": {
+   "url": "/karriere/",
+   "seo_title": "Jobs in der Sicherheitstechnik in Bad Bevensen | ProVision",
+   "meta_description": "Jobs in der Sicherheitstechnik in Bad Bevensen: Servicetechniker, IT, Vertrieb und Büro (m/w/d) bei ProVision Infra. Ein Lebenslauf genügt.",
+   "gespeichert": true
+  },
+  "52": {
+   "url": "/impressum/",
+   "seo_title": null,
+   "meta_description": "Impressum der ProVision Infra GmbH, Fachbetrieb für Sicherheitstechnik in Bad Bevensen: Anschrift, Kontakt und Registerangaben.",
+   "gespeichert": true
+  },
+  "50": {
+   "url": "/datenschutz/",
+   "seo_title": null,
+   "meta_description": "Datenschutzerklärung der ProVision Infra GmbH: welche Daten wir auf provision-infra.de verarbeiten und welche Rechte du hast.",
+   "gespeichert": true
+  },
+  "782": {
+   "url": "/agb/",
+   "seo_title": null,
+   "meta_description": "Allgemeine Geschäftsbedingungen der ProVision Infra GmbH für Planung, Montage und Service von Schließanlagen und Videoüberwachung.",
+   "gespeichert": true
+  }
+ }
+}

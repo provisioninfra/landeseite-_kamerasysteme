@@ -1573,3 +1573,49 @@ Cache-/Seiten-CSS-Dateien, alle HTTP 200, keine Fehler. **Abstimmung:** Die Para
 nicht gespeichert und den Entwurf 5797 nicht angefasst; ihr wurde (nur gelesen, REST) ein Befund zu den Gravity-Forms-
 Bestätigungen übergeben: Die HQ-Bestätigungen der Formulare 2, 4 und 6 leiten auf die Seiten „Termin Gebucht“ (823/4392),
 die Standard-Bestätigungen auf die Terminseiten (3617/4391) – zu prüfen, ob das so gewollt ist; keine Test-Absendungen.
+
+## SEO-Runde „Sicherheitstechnik“ eingespielt (06.12.2026)
+
+**Auftrag:** Die Parallelsitzung (Branch `claude/kind-mendel-syekxj`, Commit c20b1e5, Ordner `neue-seiten/seo-sicherheitstechnik/`)
+hat ein geprüftes Änderungspaket für 31 Seiten übergeben und um das Einspielen gebeten, weil sie in ihrem neuen Container keinen
+WordPress-Zugang mehr hat. Weil das Paket die Entscheidung des Kunden vom 03.12. an diese Sitzung umkehrt („Sicherheitsfirma“
+vorn im Titel, nur unsichtbare Felder) und sichtbaren Text ändert, wurde es nicht auf Zuruf der Parallelsitzung eingespielt,
+sondern dem Kunden hier vorgelegt. **Entscheidung des Kunden (20:00 UTC):** „komplett einspielen, aber nicht auf der
+Startseite die sichtbaren Texte ändern“. Inhalt: Yoast-Titel „Sicherheitstechnik {Ort}“ vorn (28 Seiten, Ratgeber-Artikel
+behalten ihre Titel), „Sicherheitsfirma“ bleibt in Meta-Beschreibung und Strukturdaten; Meta-Beschreibungen für 31 Seiten
+(auch Karriere, Impressum, Datenschutz, AGB); je Unterseite ein bis zwei Sätze mit „Sicherheitstechnik“ bzw. „Zutrittskontrolle
+mit Transponder“ in bestehenden Textabsätzen (Ortsseiten: Widgets 7df04ae und 88e4e41; nie Überschriften); Fußzeile
+„© 2026 Provision Infra GmbH“ → „ProVision“ (Widget 11e9a72; laut Impressum die richtige Schreibweise; auf der Startseite
+nach Kundenwunsch belassen); `knowsAbout` + 6 Einträge auf 27 Seiten; Service-Knoten `{url}#sicherheitstechnik` auf den
+15 Ortsseiten. Begründung der Parallelsitzung aus Google-Vorschlägen: „sicherheitsfirma lüneburg“ wird zu „sicherheitsdienst
+lüneburg“ (Wachdienst) umgebogen, „sicherheitstechnik lüneburg/uelzen/celle/gifhorn/winsen luhe“ existieren als Vorschläge.
+
+**Vorprüfung vor dem ersten Speichern:** Trockenlauf von `seo_anwenden.py` gegen die 27 Save-Exporte vom 03.12.: 27/27 ohne
+Abbruch (jede Fundstelle genau einmal). Titelbreiten gemessen: alle unter 600 px (längster Lüchow 587 px). Eigene strenge
+Prüfung `tools/pruefung_sicherheitstechnik.py` je Seite: Seiteneinstellungen und Elementbaum (IDs, Reihenfolge) unverändert,
+Überschriften nie, jedes geänderte Textfeld durch genau eine Operation erklärt (Fußzeile mindestens eine), im JSON-LD nur
+`knowsAbout`-Erweiterung im LocalBusiness-Knoten und höchstens ein angehängter Knoten, der der Operation gleicht, HTML
+außerhalb des JSON identisch; an den 27 Trockenlauf-Ausgaben 27/27 bestanden. WordPress-Sitzung vom 03.12. war abgelaufen,
+20:02 UTC erneuert.
+
+**Einspielen (Kette `st_runde.sh` im Sitzungs-Arbeitsordner, Regel vom 20.11.):** je Seite frischer Export → `seo_anwenden.py`
+→ `pruefung_sicherheitstechnik.py` → Sperre auf `modified_gmt` → Elementor-Save → WP Rocket (type=all) und Varnish leeren.
+Pilot Celle (4751): Export 20:06:32, Save 20:07:39 UTC, Live-Kontrolle und Handy-Fotos der beiden Absätze und der Fußzeile
+in Ordnung. Rest (14 Ortsseiten, 11 Leistungs-/Ratgeberseiten, Startseite, Impressum, Datenschutz, AGB): 20:10–21:15 UTC,
+29/29 gespeichert, 29/29 Prüfungen bestanden, 0 Abbrüche, alle 58 Cache-Leerungen HTTP 200. Nebenbefund: Auf Bad Bodenteich
+(4739) und Wittingen (4783) meldete die Editor-Konsole „Client creation request timed out after 15000ms“ (Browser-seitig im
+Elementor-Editor); beide Speicherungen waren erfolgreich und die Seiten sind live geprüft. **Yoast (21:15–21:16 UTC):**
+31/31 Titel/Beschreibungen und 31/31 Social-Felder über die REST-Routen des Massenbearbeitungs-Editors; die Social-Felder
+wurden auf dieselben Werte gesetzt, weil sie seit dem 03.12. explizit gesetzt sind und sonst „Sicherheitsfirma“ in og:title
+geblieben wäre; Fokus-Keyphrasen bleiben wie zuvor leer; Impressum/Datenschutz/AGB nur Beschreibung, ihre Titel blieben
+(„Impressum - ProVision Infra“ usw.). Gesetzte Werte: `elementor/seo/sicherheitstechnik-2026-12-06.json`.
+
+**Live-Kontrolle 21:17 UTC (`live_check_st.py`, 31 Seiten, Desktop-UA):** `<title>` und Meta-Beschreibung wie im Paket,
+jeder eingefügte Satz im sichtbaren Text vorhanden, Fußzeile „© 2026 ProVision Infra GmbH“ und alte Schreibweise weg (Startseite
+wie gewünscht unverändert), `knowsAbout` enthält die sechs neuen Einträge, Service-Knoten auf allen 15 Ortsseiten identisch mit
+der Operation, alle JSON-LD-Blöcke gültig, alle H1 gleich dem Inventar vom 03.12. (31/31, 0 Abweichungen).
+
+**Nicht gemacht:** Indexierungsanfragen in der Search Console (Google-Zugang vom Kunden nur lesend freigegeben, automatische
+Anmeldung scheitert am Captcha) – der Kunde stellt sie selbst oder wartet auf den normalen Crawl. **Abstimmung:** Die
+Parallelsitzung hat während des Laufs nicht gespeichert und den Entwurf `/sicherheitsfirma/` (5797) nicht angefasst; sie bekam
+Speicherzeiten und Ergebnis.

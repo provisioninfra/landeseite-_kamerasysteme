@@ -324,17 +324,29 @@ Verweise auf CSS-Dateien, die es nicht mehr gibt, und erscheinen ohne Gestaltung
 ## Suchmaschinen-Felder (03.12.2026): Titel, Meta-Beschreibungen, Alt-Texte, Strukturdaten
 
 Seit dem 03.12.2026 sind alle Inhaltsseiten auf den Begriff „Sicherheitsfirma“ mit Ortsbezug ausgerichtet, ohne dass sich
-ein sichtbarer Text geändert hat (Einzelheiten und alle Werte in `SEO-SICHERHEITSFIRMA.md`). Worauf du achten musst:
+ein sichtbarer Text geändert hat (Einzelheiten und alle Werte in `SEO-SICHERHEITSFIRMA.md`).
+
+**Nachtrag 06.12.2026:** Die Seitentitel wurden auf „Sicherheitstechnik“ umgestellt (Ortsseiten „Sicherheitstechnik {Ort}: …“,
+Leistungsseiten mit dem Zusatz „| Sicherheitstechnik“), „Sicherheitsfirma“ steht weiter in den Meta-Beschreibungen und
+Strukturdaten. Dazu kamen je Unterseite ein bis zwei Sätze mit „Sicherheitstechnik“ in bestehenden Absätzen (Überschriften
+unverändert, Startseite ohne Textänderung), die Fußzeile „© 2026 ProVision Infra GmbH“ (vorher mit kleinem v; auf der
+Startseite auf Wunsch des Kunden belassen), sechs weitere `knowsAbout`-Einträge und auf den Ortsseiten ein Service-Knoten
+„Sicherheitstechnik in {Ort}“. Die gesetzten Werte stehen in `elementor/seo/sicherheitstechnik-2026-12-06.json`, das
+Änderungspaket der Parallelsitzung auf dem Branch `claude/kind-mendel-syekxj` unter `neue-seiten/seo-sicherheitstechnik/`.
+
+Worauf du achten musst:
 
 - **Seitentitel und Meta-Beschreibung** stehen in Yoast (Seite bearbeiten, Kasten „Yoast SEO“, oder Yoast → Werkzeuge →
   Massenbearbeitung). Wenn du eine Seite im Elementor-Editor speicherst, bleiben sie erhalten. Wenn du sie änderst: Titel
-  unter rund 60 Zeichen, Meta-Beschreibung unter 155 Zeichen, „Sicherheitsfirma“ und den Ort drinlassen, danach WP Rocket
+  unter rund 60 Zeichen, Meta-Beschreibung unter 155 Zeichen, „Sicherheitstechnik“ (Titel) bzw. „Sicherheitsfirma“
+  (Beschreibung) und den Ort drinlassen, danach WP Rocket
   und Varnish leeren (sonst bleibt der alte Titel im Zwischenspeicher).
 - **Alt-Texte** der Inhaltsfotos (Türgriff, Deutschlandkarte, Zutritt-Foto, Kamerafotos) stehen in der Mediathek. Beim
   Austausch eines Bildes den Alt-Text mitnehmen. Hintergründe, Leuchtflächen und Linien bleiben ohne Alt-Text.
 - **Strukturdaten:** Das HTML-Widget „Strukturierte Daten“ am Seitenende (vor der Handy-Steuerung) enthält je Seite ein
   JSON-LD mit dem Knoten LocalBusiness; dort stehen jetzt `description` (Sicherheitsfirma für Sicherheitstechnik, kein
-  Wachdienst) und `knowsAbout`. Nicht löschen und nicht von Hand umformatieren; bei Bedarf `tools/schema_sicherheitsfirma.py`
+  Wachdienst) und `knowsAbout` (seit 06.12. um sechs Einträge erweitert); die Ortsseiten haben zusätzlich einen Service-Knoten
+  „Sicherheitstechnik in {Ort}“. Nicht löschen und nicht von Hand umformatieren; bei Bedarf `tools/schema_sicherheitsfirma.py`
   auf einen frischen Export anwenden.
 - **Neue Seite `/sicherheitsfirma/` (ID 5797)** ist als Entwurf gespeichert und in keinem Menü. Vor der Veröffentlichung:
   Texte freigeben, Status auf „Veröffentlicht“, danach in der Footer-Liste „Leistungen“ (alle Seiten) verlinken, Cache leeren.

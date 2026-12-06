@@ -101,6 +101,10 @@ Speicherweg des Elementor-Editors gespeichert. Alle Texte sind native Elementor-
 - `tools/sicherheitsfirma_seite.py` – baut die Seite „Sicherheitsfirma in Norddeutschland“ aus einem frischen Export der Standorte-Seite (5368)
 - `elementor/seo/sicherheitsfirma-2026-12.json` – gesetzte Yoast-Felder (Titel, Meta-Beschreibung) je Seiten-ID und die neuen Alt-Texte
 - `elementor/sicherheitsfirma-seite.elements.json` – Elemente + Seiteneinstellungen des Entwurfs (Stand, der in WordPress gespeichert ist)
+- `elementor/seo/sicherheitstechnik-2026-12-06.json` – Yoast-Felder nach der Runde „Sicherheitstechnik“ (06.12.2026), ersetzt die Titel aus
+  `sicherheitsfirma-2026-12.json`; das Änderungspaket selbst liegt auf dem Branch `claude/kind-mendel-syekxj` unter `neue-seiten/seo-sicherheitstechnik/`
+- `tools/pruefung_sicherheitstechnik.py` – strenge Prüfung je Seite beim Einspielen dieses Pakets: zwischen frischem Export und Werkzeug-Ausgabe
+  dürfen sich nur die vorgesehenen Textfelder und JSON-LD-Stellen ändern, Überschriften und Elementbaum nie
 Neu erzeugen: `python3 tools/build_from_homepage.py` (Kamera-Seite), `python3 tools/startseite_link.py` (Startseite). Die Schritte bis zur Veröffentlichung stehen in
 `ANLEITUNG-WORDPRESS.md`.
 

@@ -3,6 +3,13 @@
 Auftrag des Kunden: Alle Inhaltsseiten und die Hauptseite von provision-infra.de sollen bei Google auch für
 „Sicherheitsfirma“ und die dazu passenden Begriffe gefunden werden, immer mit Bezug auf die üblichen Standorte.
 
+> **Nachtrag 06.12.2026:** Die Seitentitel aus Abschnitt 1 wurden am 06.12.2026 durch die Runde „Sicherheitstechnik“ ersetzt
+> (Entscheidung des Kunden gegenüber der Parallelsitzung, in dieser Sitzung von ihm bestätigt): „Sicherheitstechnik {Ort}“ vorn,
+> „Sicherheitsfirma“ bleibt in Meta-Beschreibung und Strukturdaten. Dazu kamen je Unterseite ein bis zwei Sätze im sichtbaren
+> Text, die Fußzeilen-Korrektur „ProVision“ und erweiterte Strukturdaten. Stand der Felder: `elementor/seo/sicherheitstechnik-2026-12-06.json`;
+> Ablauf und Prüfung: `TECHNIK-CHECK.md`, Abschnitt „SEO-Runde „Sicherheitstechnik“ eingespielt (06.12.2026)“. Alt-Texte,
+> `description` im LocalBusiness-Knoten und der Entwurf `/sicherheitsfirma/` (5797) gelten unverändert.
+
 ## Entscheidungen des Kunden (Rückfragen vom 03.12.2026)
 
 | Frage | Entscheidung |
@@ -16,6 +23,8 @@ Inhaltsseiten (27): Startseite, Zutrittssystem, Kamerasysteme, Schlachthöfe, St
 Schließsysteme, Schließanlage Hausverwaltung, Ratgeber und die drei Ratgeber-Artikel sowie die 15 Ortsseiten.
 
 ## 1. Seitentitel und Meta-Beschreibungen (Yoast)
+
+Stand 03.12.2026; die Titel wurden am 06.12.2026 ersetzt (siehe Nachtrag oben), die Tabelle bleibt als Protokoll.
 
 Muster: Die bisherigen Hauptbegriffe bleiben (Schließanlagen, Videoüberwachung, Ort). „Sicherheitsfirma“ kommt dazu,
 bei den Ortsseiten vorn als „Sicherheitsfirma {Ort}“, bei den Leistungsseiten als Zusatz. Der Firmenname steht in der
