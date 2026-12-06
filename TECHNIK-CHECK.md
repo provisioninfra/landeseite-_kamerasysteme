@@ -1615,6 +1615,9 @@ jeder eingefügte Satz im sichtbaren Text vorhanden, Fußzeile „© 2026 ProVis
 wie gewünscht unverändert), `knowsAbout` enthält die sechs neuen Einträge, Service-Knoten auf allen 15 Ortsseiten identisch mit
 der Operation, alle JSON-LD-Blöcke gültig, alle H1 gleich dem Inventar vom 03.12. (31/31, 0 Abweichungen).
 
+**Cache-404-Prüfung 21:24 UTC** (`seo/cache_css_404.py`, 31 Sitemap-Seiten mit Desktop- und Handy-UA): 186 verlinkte
+Cache-/Seiten-CSS-Dateien, alle HTTP 200, keine Fehler.
+
 **Nicht gemacht:** Indexierungsanfragen in der Search Console (Google-Zugang vom Kunden nur lesend freigegeben, automatische
 Anmeldung scheitert am Captcha) – der Kunde stellt sie selbst oder wartet auf den normalen Crawl. **Abstimmung:** Die
 Parallelsitzung hat während des Laufs nicht gespeichert und den Entwurf `/sicherheitsfirma/` (5797) nicht angefasst; sie bekam
