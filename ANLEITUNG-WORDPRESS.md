@@ -327,10 +327,16 @@ an (Funktion „LazyLoad für CSS-Hintergrundbilder“) und verlinkt im HTML nur
 Cache-Leerung alle 10 Stunden löscht WP Rocket diese Kopien mit, Varnish liefert aber weiter das alte HTML mit dem Verweis
 auf die gelöschte Datei aus → 404 → die Seite verliert ihr komplettes Seiten-Stylesheet (Hintergründe, Spalten, Abstände),
 nicht nur die Hintergrundbilder. Sofortmaßnahme: in der Admin-Leiste „Cache leeren und vorladen“ (WP Rocket) **und**
-„Purge Varnish cache (All Pages)“ anklicken, danach zwei oder drei Seiten im privaten Fenster prüfen. Dauerhaft hilft nur
-eine Einstellungsänderung in WP Rocket: unter Medien „LazyLoad für CSS-Hintergrundbilder“ ausschalten (Stand 22.12.2026 noch
-an, Entscheidung offen; Einzelheiten in `TECHNIK-CHECK.md`, Abschnitt vom 22.12.2026). Außerdem steht das WP-Rocket-Update auf
-3.24.4 aus, das eine veröffentlichte Sicherheitslücke schließt.
+„Purge Varnish cache (All Pages)“ anklicken, danach zwei oder drei Seiten im privaten Fenster prüfen. Seit dem 22.12.2026,
+21:05 UTC, ist die Funktion abgeschaltet, die Seiten verlinken wieder ihr Original-Stylesheet.
+
+**WP-Rocket-Umstellung vom 22.12.2026 rückgängig machen:** Geändert sind genau zwei Schalter, beide standen vorher auf „an“.
+1. WordPress → Einstellungen → WP Rocket öffnen.
+2. Unter „Medien“ „LazyLoad für CSS-Hintergrundbilder“ und bei den Schriften „Schriften automatisch vorladen“ wieder einschalten.
+3. „Änderungen speichern“, danach „Cache leeren und vorladen“ (WP Rocket) und „Purge Varnish cache (All Pages)“ anklicken.
+Mit dem Wiedereinschalten kann auch der Fehler mit den weißen Seiten zurückkommen. Alternativ die Sicherungsdatei von vor der
+Umstellung unter WP Rocket → Werkzeuge importieren; sie setzt alle WP-Rocket-Einstellungen auf den Stand vom 22.12.2026, 20:55 UTC.
+Die Datei hat der Kunde im Chat bekommen; sie enthält Lizenzschlüssel und liegt deshalb nicht in diesem Repository.
 
 ## Suchmaschinen-Felder (03.12.2026): Titel, Meta-Beschreibungen, Alt-Texte, Strukturdaten
 

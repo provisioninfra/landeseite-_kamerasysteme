@@ -1798,3 +1798,12 @@ fehlten bisher in `tools/css404_alle.py` und sind ergänzt (jetzt 37 Seiten); `t
 **Offener Befund, Datenschutz:** Google Tag Manager lädt ohne Einwilligung; `_gcl_au` (Google Ads) und `_fbp` (Meta) werden vor der
 Auswahl gesetzt und bleiben nach „Nur essenzielle Cookies“ bestehen. Der Google-Ads-Aufruf ohne Einwilligung steht schon in den
 Protokollen vor den Updates (17:57 UTC), für Meta gibt es keinen Vorher-Vergleich. Nicht geändert.
+
+**WP Rocket umgestellt (Freigabe des Kunden, 22.12.2026, 21:05 UTC):** `lazyload_css_bg_img` und `auto_preload_fonts` von an auf aus. Vorher alle
+89 Einstellungsfelder und die Exportdatei von WP Rocket gesichert, Vergleich danach: genau diese zwei Felder geändert. Beide Caches
+geleert; 21:08 UTC: 37 Seiten × 2 Geräte ohne fehlende Datei, sechs Stichproben mit unveränderten Seitenhöhen, keine Verweise mehr auf
+`background-css`, keine automatischen Schrift-Vorladungen. `post-<ID>.css` wird jetzt aus `uploads/elementor/css/` geladen.
+Rückweg: `ANLEITUNG-WORDPRESS.md` oder `AN=lazyload_css_bg_img,auto_preload_fonts node tools/rocket_einstellen.mjs` mit gültiger Sitzung.
+Restrisiko: die verkleinerten Kopien der Essential-Addons-Dateien (`cache/min/1/…/eael-<ID>.css` und `.js`) und `global.css` können
+bei altem Varnish-HTML weiterhin fehlen; das betrifft einzelne Bausteine, nicht die ganze Seite. Abhilfe wäre das Varnish-Add-on
+von WP Rocket (`varnish_auto_purge`), noch nicht freigegeben.

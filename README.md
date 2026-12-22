@@ -71,6 +71,7 @@ Speicherweg des Elementor-Editors gespeichert. Alle Texte sind native Elementor-
 - `tools/zutritt_griff_beschriftung.py` – Zutrittssystem, Block „Zusätzlich bekommst du“: Element-CSS (Kennung `pv-griff`), mit dem die fünf Beschriftungen zwischen 768 und 1511 px den mit der Breite skalierenden Lottie-Kästchen folgen; ab 1512 px unverändert (18.11.2026)
 - `tools/css404_alle.py` – prüft für alle Seiten mit Desktop- und Handy-UA, ob jede im HTML verlinkte Cache-/Seiten-CSS-Datei lädt, und zeigt das Cache-Datum (22.12.2026; Diagnose der weißen Seiten)
 - `tools/video_kamera_einbauen.py`, `tools/pruefung_video_kamera.py` – Kamera-Seite: Logo im gelben Rahmen durch das selbst gehostete Video ersetzen (nach dem Muster des Startseiten-Videos) und streng prüfen, dass sich sonst nichts ändert (22.12.2026)
+- `tools/rocket_einstellen.mjs` – schaltet einzelne WP-Rocket-Kästchen aus (`AUS=`) oder wieder ein (`AN=`) und liest die Werte zurück
 - `tools/css404_schnell.py` – wie `css404_alle.py`, aber mit vier gleichzeitigen Abrufen und jede Datei nur einmal (etwa zwei Minuten)
 - `tools/formulare_durchklicken.mjs` – klickt die Kontaktformulare bis vor das Absenden durch, Sendungen sind blockiert
 - `tools/video_inline_handy.py` – hängt an einen Seiten-Export den Steuerungs-Container an, der Video-Widgets auf dem Handy im Rahmen statt im Vollbild abspielen lässt (22.12.2026)
