@@ -1771,7 +1771,10 @@ CSS-Dateien, Stichproben wie zuvor, keine Konsolenfehler.
 („Mindestbetrag für 10 Türen“, „Berechtigungen ändern in 24 Stunden“, „2x Vor-Ort-Wartung pro Jahr, zzgl. Anfahrt“,
 „10 % Nachlass auf Erweiterungen“ statt 20 %, längerer Hinweistext unter den Paketen). Das ist eine inhaltliche Bearbeitung der
 Seite, von dieser Sitzung nicht angefasst: Revisionen 5949–5951 vom 22.12. 18:54 UTC, gespeichert mit dem Konto `claude-test`
-(ebenso 5931–5933 um 17:49 UTC). Welche Sitzung oder Person das Konto benutzt hat, ist nicht geklärt; beim Kunden nachgefragt.
+(ebenso 5931–5933 um 17:49 UTC). Laut Wordfence-Anmeldeprotokoll kam die passende Anmeldung um 17:45 UTC aus der Claude-Desktop-App auf einem
+Mac im Raum Hamburg, also sehr wahrscheinlich vom Kunden selbst; Bestätigung steht aus. Daneben im Protokoll: am 18.12. zwei
+angeforderte Passwortzurücksetzungen (08:16 und 08:17 UTC) und eine fehlgeschlagene Anmeldung für „hey“ (08:39 UTC) aus München,
+Linux-Rechner; Herkunft beim Kunden erfragt.
 
 **Schritt 4, Borlabs Cookie 3.5.0 → 3.5.2 und sieben Themes (19:11 UTC):** Extendable 2.2.3, Hello Elementor 3.5.2 (Eltern-Theme des
 aktiven Child-Themes), Twenty Twenty 3.3, Twenty Twenty-One 2.9, -Two 2.2, -Three 1.7, -Four 1.6. Das aktive Theme ist unverändert
