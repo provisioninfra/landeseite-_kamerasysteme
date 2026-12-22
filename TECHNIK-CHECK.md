@@ -1737,3 +1737,60 @@ ID 5934, `poster` und `image_overlay` ID 5938, Bezeichnung „Film Einbruchschut
 Eckenradius und Rahmen unverändert; dazu der Steuerungs-Container für die Handy-Wiedergabe (Container 86e89f7, Widget ef26a27).
 Stand: als Autosave gespeichert, Vorschau fotografiert; Veröffentlichung erst nach Freigabe des Kunden. Werkzeug:
 `tools/video_ratgeber_einbauen.py`.
+
+## Plugin- und Theme-Updates nach Freigabe des Kunden (22.12.2026)
+
+**Auftrag:** „updates bestätigen“ (22.12., nach dem Hinweis auf 24 ausstehende Updates im Wordfence-Scan). Vorgehen: WP Rocket
+zuerst (schließt CVE-2026-125812), dann Elementor + Elementor Pro gemeinsam, dann die übrigen Plugins, zuletzt die Themes;
+nach jedem Schritt beide Caches geleert, `tools/css404_alle.py` über alle 31 Seiten und Stichproben-Fotos von sechs Seiten
+(Startseite, Zutrittssystem, Kamerasysteme, Lüneburg, Ratgeber, Mechanische Schließanlagen; Desktop und Handy) mit der
+Ausgangslage von 17:57–18:08 UTC verglichen (714/714 CSS-Dateien, weiße Fläche 0,1–0,3 %, Seitenhöhen notiert). Die
+Sammelaktualisierung lief über WordPress → Aktualisierungen (update-core.php), Skript `updates.mjs` in der Sitzung.
+
+**Schritt 1, WP Rocket 3.23.5.1 → 3.24.4 (gegen 18:10 UTC):** Update erfolgreich (Plugin-Liste zeigt 3.24.4). Einstellungen
+unverändert übernommen (`lazyload_css_bg_img` an, `auto_preload_fonts` an, `host_fonts_locally` aus, `varnish_auto_purge`
+aus, Lebensdauer 10 h). Nach Cache-Leerung 18:19 UTC: 714/714 CSS-Dateien laden, Stichproben identisch zur Ausgangslage
+(gleiche Seitenhöhen, weiße Fläche gleich). Hinweis für künftige Läufe: die Fertigmeldung des WordPress-Updaters steht im
+eingebetteten Rahmen; das Skript erkennt sie seit diesem Lauf an „abgeschlossen“/„Zurück zur …“.
+
+**Schritt 2, Elementor 4.3.5 → 4.4.4 und Elementor Pro 4.1.1 → 4.4.4 (18:31–18:43 UTC):** Update erfolgreich, kein
+Datenbank-Update-Hinweis von Elementor, nur Werbehinweise (RocketCDN, „AI agents“). Nach Cache-Leerung: 714/714 CSS-Dateien,
+Stichproben identisch zur Ausgangslage. Export der Kamera-Seite 4313 danach mit dem zuletzt gespeicherten Stand verglichen:
+gleiche Elemente und Seiteneinstellungen, Unterschiede nur im `htmlCache` von Shortcode-/Video-Widgets (unkritisch).
+
+**Schritt 3, die übrigen 13 Plugins in einem Durchgang (18:56–18:57 UTC):** All-in-One WP Migration 7.112 → 7.114 und
+Unlimited Extension → 2.90, Angie 1.1.19 → 1.1.20, Borlabs Cookie 3.4.6 → 3.5.0, Essential Addons 6.8.5 → 6.8.14 und Pro
+7.0.5 → 7.1.2, Gravity Forms 3.1.3 → 3.3.0, Gravity SMTP 2.3.4 → 2.3.7, GTM4WP 2.0.6 → 2.1.2, Imagify 2.3.4 → 2.3.6,
+Landeseiten Form for Gravity Forms 2.3.7 → 2.5.0, Wordfence 9.0.2 → 9.2.1, Yoast SEO 28.7 → 29.1. Alle 21 Plugins der Seite
+sind danach aktiv (die frühere Zählung „37 Plugins“ in diesem Dokument war zu hoch: das Zählskript hatte die 16 Update-Zeilen
+der Plugin-Liste mitgezählt; es sind 21 Plugins, dazu 3 Must-Use-Plugins und 1 Drop-in). Nach Cache-Leerung: 714/714
+CSS-Dateien, Stichproben wie zuvor, keine Konsolenfehler.
+
+**Auffälligkeit bei der Prüfung nach Schritt 3, keine Folge der Updates:** /zutrittssystem/ ist 63 px (Desktop) bzw. 175 px
+(Handy) höher als in der Ausgangslage. Bildvergleich: der Abschnitt „Such dir das passende Paket aus“ hat neue Texte
+(„Mindestbetrag für 10 Türen“, „Berechtigungen ändern in 24 Stunden“, „2x Vor-Ort-Wartung pro Jahr, zzgl. Anfahrt“,
+„10 % Nachlass auf Erweiterungen“ statt 20 %, längerer Hinweistext unter den Paketen). Das ist eine inhaltliche Bearbeitung der
+Seite, von dieser Sitzung nicht angefasst: Revisionen 5949–5951 vom 22.12. 18:54 UTC, gespeichert mit dem Konto `claude-test`
+(ebenso 5931–5933 um 17:49 UTC). Welche Sitzung oder Person das Konto benutzt hat, ist nicht geklärt; beim Kunden nachgefragt.
+
+**Schritt 4, Borlabs Cookie 3.5.0 → 3.5.2 und sieben Themes (19:11 UTC):** Extendable 2.2.3, Hello Elementor 3.5.2 (Eltern-Theme des
+aktiven Child-Themes), Twenty Twenty 3.3, Twenty Twenty-One 2.9, -Two 2.2, -Three 1.7, -Four 1.6. Das aktive Theme ist unverändert
+„Landeseiten Design Child“. Vor den Updates wurde von dieser Sitzung kein eigenes Backup gezogen.
+
+**Ausfall der Gestaltung nach Schritt 4 (Befund ab etwa 19:15 UTC, behoben 19:35 UTC):** Die Prüfung meldete 96 fehlende Dateien
+auf 19 Seiten, danach waren auch alle sechs Stichproben-Seiten zu 77–93 % weiß. Ursache wie am Nachmittag: WP Rocket hatte seine
+seitenbezogenen Kopien (`background-css/…/post-<ID>.css`, `min/…/eael-<ID>.css`) nach der Cache-Leerung von 19:12 noch einmal
+gelöscht, Varnish lieferte weiter HTML mit Verweisen darauf. Was die zweite Löschung ausgelöst hat, ist nicht belegt. Ohne Cache
+waren alle Stylesheets vorhanden, die Updates selbst haben also nichts zerstört. Nach Leerung beider Caches um 19:35 UTC: drei volle
+Prüfungen (19:37, 19:41, 19:45 UTC) ohne Defekt, Stichproben mit denselben Seitenhöhen wie vorher. Solange „LazyLoad für
+CSS-Hintergrundbilder“ an ist und Varnish nicht mitgeleert wird, kann der Fehler jederzeit wieder auftreten.
+
+**Funktionsprüfung nach allen Updates (19:37–19:46 UTC):** Titel, Beschreibung, Canonical und JSON-LD auf acht Seiten vorhanden,
+keine Skriptfehler. Formulare 2, 4 und 6 lassen sich bis zum Absende-Knopf durchklicken, Formular 5 zeigt Schritt 1; ein echter
+Versand wurde nicht getestet (`tools/formulare_durchklicken.mjs`, POSTs an die Seite blockiert). Kamera-Video spielt auf dem Handy im
+Rahmen. Cookie-Fenster erscheint nach der ersten Bewegung (Einstellung „nach Benutzerinteraktion“). Die Kontakt- und Terminseiten
+fehlten bisher in `tools/css404_alle.py` und sind ergänzt (jetzt 37 Seiten); `tools/css404_schnell.py` prüft dasselbe in etwa zwei Minuten.
+
+**Offener Befund, Datenschutz:** Google Tag Manager lädt ohne Einwilligung; `_gcl_au` (Google Ads) und `_fbp` (Meta) werden vor der
+Auswahl gesetzt und bleiben nach „Nur essenzielle Cookies“ bestehen. Der Google-Ads-Aufruf ohne Einwilligung steht schon in den
+Protokollen vor den Updates (17:57 UTC), für Meta gibt es keinen Vorher-Vergleich. Nicht geändert.

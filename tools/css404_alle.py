@@ -4,7 +4,7 @@ SEITEN = ['/', '/zutrittssystem/', '/kamerasysteme/', '/videoueberwachung-schlac
  '/ratgeber/videoueberwachung-firmengelaende/', '/ratgeber/schluessel-verloren-unternehmen/', '/ratgeber/elektronischen-schliesszylinder-nachruesten/',
  '/mechanische-schliessanlagen/', '/schliesssysteme/', '/schliessanlage-hausverwaltung/', '/lueneburg/', '/uelzen/', '/bad-bevensen/', '/bad-bodenteich/',
  '/bienenbuettel/', '/bleckede/', '/celle/', '/dannenberg/', '/ebstorf/', '/gifhorn/', '/hitzacker/', '/luechow/', '/wieren/', '/winsen-luhe/', '/wittingen/',
- '/karriere/', '/impressum/', '/datenschutz/', '/agb/']
+ '/karriere/', '/kontakt/', '/kontakt-kamerasysteme/', '/kontakt-kombiniert/', '/anfrage-auswahl/', '/termin/', '/termin-kamerasysteme/', '/impressum/', '/datenschutz/', '/agb/']
 UAS = {'desktop': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36',
        'handy': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1'}
 def hole(url, ua, nur_status=False):
