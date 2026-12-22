@@ -375,7 +375,7 @@ Stellen ersetzen; danach wie immer beide Caches leeren. Das alte Logo liegt weit
 Damit die Videos auf dem Handy im Rahmen abspielen und nicht im Vollbild aufgehen, steht am Ende der Seite der Container
 „Steuerung Video (Handy im Rahmen)“ mit einem HTML-Widget. Bitte nicht löschen; auf einer neuen Seite mit Video einfach
 diesen Container kopieren (Rechtsklick → Kopieren → auf der anderen Seite Einfügen). Auf der Ratgeber-Seite ist das zweite
-Video („Einbruchschutz Tier-Ranking“, Standbild aus dem S-Tier-Abschnitt) im gleichen Rahmen vorbereitet.
+Video („Einbruchschutz Tier-Ranking“, Standbild aus dem S-Tier-Abschnitt) im gleichen Rahmen live.
 
 ## Nach der Veröffentlichung: Kurzer Check
 

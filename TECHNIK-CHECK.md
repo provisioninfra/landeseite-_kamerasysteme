@@ -1726,7 +1726,7 @@ beide Caches geleert. Prüfung im iPhone-Profil (Playwright, Cookie-Fenster ausg
 dem Klick auf das Vorschaubild läuft das Video im Rahmen weiter (`paused` false, kein `fullscreenElement`, Overlay entfernt,
 Ton an), keine Seitenfehler. Werkzeug: `tools/video_inline_handy.py` (hängt den Steuerungs-Container an einen Export an).
 
-**Video auf /ratgeber/ (Auftrag vom 22.12., Vorschau 17:58 UTC, noch nicht veröffentlicht):** hochgeladene Datei
+**Video auf /ratgeber/ (Auftrag vom 22.12., Vorschau 17:58 UTC, veröffentlicht 19:52 UTC):** hochgeladene Datei
 „AD2 Kameraüberwachung_Hook 1 _16x9.MP4“ (1920×1080, 25 fps, 80 s, 69 MB) → `ratgeber-hook-720p-ton.mp4` (1280×720, H.264
 CRF 23, AAC 128 kbit/s, 10,8 MB, 1,1 Mbit/s), Mediathek-ID 5934. Standbild auf Kundenwunsch aus dem Abschnitt „S-Tier“ des
 Videos (Sekunde 46,0: Sprecher mit der Karte „S-Tier Videoüberwachung + Live-Alarm & Zentrale 5/5“): `stier_46.0.jpg` →
@@ -1735,7 +1735,8 @@ Ratgeber-Seite 5383 hat denselben Rahmen wie die Startseite (Abschnitt „Einlei
 25dcfcf, bisher Vimeo-Film mit Overlay `image-51.png`). Änderung im Widget 25dcfcf: `video_type` vimeo → hosted, `hosted_url`
 ID 5934, `poster` und `image_overlay` ID 5938, Bezeichnung „Film Einbruchschutz Tier-Ranking (selbst gehostet)“; Play-Symbol,
 Eckenradius und Rahmen unverändert; dazu der Steuerungs-Container für die Handy-Wiedergabe (Container 86e89f7, Widget ef26a27).
-Stand: als Autosave gespeichert, Vorschau fotografiert; Veröffentlichung erst nach Freigabe des Kunden. Werkzeug:
+Nach Freigabe des Kunden 19:52 UTC veröffentlicht, beide Caches geleert. Live geprüft: Rahmen an derselben Stelle wie auf der
+Kamera-Seite, Standbild da, Handy spielt im Rahmen mit Ton, 37 Seiten ohne fehlende Dateien (19:55 UTC). Werkzeug:
 `tools/video_ratgeber_einbauen.py`.
 
 ## Plugin- und Theme-Updates nach Freigabe des Kunden (22.12.2026)
