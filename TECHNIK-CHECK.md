@@ -1677,7 +1677,18 @@ Datenbank zu WP Rocket (`patchstack.com/database/wordpress/plugin/wp-rocket/vuln
 critical WordPress WP Rocket flaw to breach sites“.
 
 **Maßnahmen 17:33 UTC:** „Vorrangige Elemente bereinigen“ (WP Rocket, löscht die gemeldeten Beacon-Daten), danach WP Rocket und
-Varnish geleert; alle vier Seiten enthalten mit Desktop- und Handy-UA keine fremden Verweise mehr.
+Varnish geleert; alle vier Seiten enthalten mit Desktop- und Handy-UA keine fremden Verweise mehr. Solange „Schriften
+automatisch vorladen“ an bleibt, kann das Beacon die Daten erneut liefern; die Links kämen dann wieder.
+
+**Empfohlene Einstellungsänderungen (offen, Entscheidung des Kunden; die Umstellung durch die Sitzung wurde vom
+Freigabe-Filter gestoppt und ist nicht erfolgt):** 1. WP Rocket → Medien → „LazyLoad für CSS-Hintergrundbilder“ ausschalten
+(`lazyload_css_bg_img`): beseitigt die Ursache der weißen Seiten vom 20.11. und 22.12. (die Seiten verlinken dann wieder ihr
+festes `uploads/elementor/css/post-<ID>.css`) und schließt zugleich die Voraussetzung der kritischen Lücke in WP Rocket vor
+3.24.2. 2. WP Rocket → Vorladen → „Schriften automatisch vorladen“ ausschalten (`auto_preload_fonts`), bis das Update
+eingespielt ist: verhindert, dass fremde Beacon-Daten als Preload-Links ausgegeben werden. 3. WP Rocket auf 3.24.4 (oder neuer)
+aktualisieren. 4. Optional WP Rocket → Add-ons → Varnish einschalten (`varnish_auto_purge`), damit jede WP-Rocket-Leerung
+auch Varnish leert; bis dahin gilt der Handgriff aus der Anleitung (beide Caches leeren). Nach jeder dieser Änderungen: beide
+Caches leeren und `tools/css404_alle.py` laufen lassen.
 
 **Wordfence-Hinweis zu `provenexpert.php`:** Wordfence stuft `wp-content/themes/Landeseiten-Child-Theme-main/provenexpert.php`
 als „scheint bösartig oder unsicher“ ein (gefunden beim Scan am 21.12. 17:29). Lesende Prüfung über den Theme-Editor: 157
@@ -1689,11 +1700,13 @@ Dateischreiben plus Zugangsdaten im Theme. Schönheitsfehler: Zwischenspeicher- 
 
 **Video auf /kamerasysteme/ (Auftrag vom 22.12.):** hochgeladene Datei „AD1 Kameraüberwachung_Hook 2 _16x9.MP4“ (1920×1080,
 25 fps, 71 s, 80 MB, H.264/AAC) mit ffmpeg nach 1280×720 gewandelt (H.264 CRF 23, AAC 128 kbit/s stereo, faststart):
-`kamera-hook-720p-ton.mp4`, 13,6 MB, 1,5 Mbit/s, Mediathek-ID 5920. Vorschaubild aus Sekunde 12,5: `kamera-hook-poster-2.jpg`
-(1280×720), ID 5921; ein erstes Standbild aus Sekunde 1,5 (ID 5919) wurde nach dem Austausch endgültig gelöscht. Einbau nach
+`kamera-hook-720p-ton.mp4`, 13,6 MB, 1,5 Mbit/s, Mediathek-ID 5920. Vorschaubild: auf Wunsch des Kunden („zeige das Anfangsbild des Videos auch als Standbild“) das erste Bild des Videos
+(Sekunde 0, Handy mit Kameraaufnahme): `kamera-hook-anfang.jpg` (1280×720), ID 5926, am 22.12. gegen 17:46 UTC veröffentlicht;
+zwei zuvor hochgeladene Standbilder (ID 5919 aus Sekunde 1,5, ID 5921 aus Sekunde 12,5) wurden nach dem jeweiligen Austausch
+endgültig gelöscht. Einbau nach
 dem Muster des Startseiten-Videos (Widget 25dcfcf: Vorschaubild mit gelbem Play-Symbol 50 px, Eckenradius 24, Rahmen-Innenabstand
 5 px): im Abschnitt „Video und drei Punkte“ (371b95f) im Rahmen-Container a80975c das Logo-Bild d12f060 durch das Video-Widget
-72047ad ersetzt (`video_type` hosted, `hosted_url` ID 5920, `poster` und `image_overlay` ID 5921, `show_image_overlay` yes,
+72047ad ersetzt (`video_type` hosted, `hosted_url` ID 5920, `poster` und `image_overlay` ID 5926, `show_image_overlay` yes,
 Steuerelemente an, kein Autoplay, Ton an beim Abspielen); Rahmen: Innenabstand 40/24 → 5 px rundum, Mindesthöhen 320/240/190 px
 entfernt, Bezeichnung „Logo-Rahmen“ → „Video-Rahmen“. Alles andere unverändert (strenge Prüfung
 `tools/pruefung_video_kamera.py`: nur a80975c und das ersetzte Kind; im Nachexport zusätzlich nur Elementors `htmlCache` des

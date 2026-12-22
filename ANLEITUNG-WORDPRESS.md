@@ -328,7 +328,9 @@ Cache-Leerung alle 10 Stunden löscht WP Rocket diese Kopien mit, Varnish liefer
 auf die gelöschte Datei aus → 404 → die Seite verliert ihr komplettes Seiten-Stylesheet (Hintergründe, Spalten, Abstände),
 nicht nur die Hintergrundbilder. Sofortmaßnahme: in der Admin-Leiste „Cache leeren und vorladen“ (WP Rocket) **und**
 „Purge Varnish cache (All Pages)“ anklicken, danach zwei oder drei Seiten im privaten Fenster prüfen. Dauerhaft hilft nur
-eine Einstellungsänderung in WP Rocket (siehe `TECHNIK-CHECK.md`, Abschnitt vom 22.12.2026).
+eine Einstellungsänderung in WP Rocket: unter Medien „LazyLoad für CSS-Hintergrundbilder“ ausschalten (Stand 22.12.2026 noch
+an, Entscheidung offen; Einzelheiten in `TECHNIK-CHECK.md`, Abschnitt vom 22.12.2026). Außerdem steht das WP-Rocket-Update auf
+3.24.4 aus, das eine veröffentlichte Sicherheitslücke schließt.
 
 ## Suchmaschinen-Felder (03.12.2026): Titel, Meta-Beschreibungen, Alt-Texte, Strukturdaten
 
@@ -365,7 +367,7 @@ Worauf du achten musst:
 
 Auf „Kamera- & Videosicherheit“ steht oben im gelb umrandeten Kasten (Abschnitt „Video und drei Punkte“, Container
 „Video-Rahmen“) das Widget „Video Kameraüberwachung“: Quelle „Selbst gehostet“, Datei `kamera-hook-720p-ton.mp4` aus der
-Mediathek, dazu das Vorschaubild `kamera-hook-poster-2.jpg` unter „Bild-Overlay“ und „Poster“. Es startet erst auf Klick,
+Mediathek, dazu als Vorschaubild das Anfangsbild des Videos `kamera-hook-anfang.jpg` unter „Bild-Overlay“ und „Poster“. Es startet erst auf Klick,
 mit Ton und Steuerelementen, genau wie das Video auf der Startseite. Zum Austauschen: neues Video als MP4 (H.264, 1280×720,
 möglichst unter 15 MB) in die Mediathek laden, im Widget unter „Video auswählen“ einsetzen und das Vorschaubild an beiden
 Stellen ersetzen; danach wie immer beide Caches leeren. Das alte Logo liegt weiter in der Mediathek (ID 4479).
