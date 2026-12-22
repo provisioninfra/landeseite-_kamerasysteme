@@ -1715,3 +1715,25 @@ Shortcode-Widgets 58f5076 neu erzeugt). Ablauf: Export aus dem Editor 17:18 UTC 
 Handy-UA enthält das Video-Widget, MP4 (`video/mp4`, 13 622 471 Byte, Accept-Ranges) und Vorschaubild liefern 200. Das Logo
 bleibt in der Mediathek (ID 4479) und im LocalBusiness-Schema. Werkzeuge: `tools/video_kamera_einbauen.py`,
 `tools/pruefung_video_kamera.py`; aktueller Export in `elementor/kamera-seite.elements.json`.
+
+**Videos auf dem Handy im Rahmen statt im Vollbild (Auftrag vom 22.12., 17:54 UTC):** iOS Safari öffnet ein `<video>` ohne das
+Attribut `playsinline` im Vollbild-Player. Elementors Video-Widget setzt `playsinline` nur über „Auf Mobilgeräten abspielen“, und
+dieser Schalter ist an „Autoplay“ gebunden (inaktive Schalter werden beim Rendern verworfen), Autoplay ist hier unerwünscht.
+Lösung wie bei den übrigen Steuerungen der Seiten: ein Container „Steuerung Video (Handy im Rahmen)“ am Seitenende mit einem
+HTML-Widget, dessen Skript allen `.elementor-widget-video video` die Attribute `playsinline` und `webkit-playsinline` gibt (beim
+Laden und vor jedem Klick auf ein Video-Widget). Kamera-Seite 4313: Container 5fd3afb, Widget 36da560, veröffentlicht 17:54 UTC,
+beide Caches geleert. Prüfung im iPhone-Profil (Playwright, Cookie-Fenster ausgeblendet): Attribut vor dem Klick gesetzt, nach
+dem Klick auf das Vorschaubild läuft das Video im Rahmen weiter (`paused` false, kein `fullscreenElement`, Overlay entfernt,
+Ton an), keine Seitenfehler. Werkzeug: `tools/video_inline_handy.py` (hängt den Steuerungs-Container an einen Export an).
+
+**Video auf /ratgeber/ (Auftrag vom 22.12., Vorschau 17:58 UTC, noch nicht veröffentlicht):** hochgeladene Datei
+„AD2 Kameraüberwachung_Hook 1 _16x9.MP4“ (1920×1080, 25 fps, 80 s, 69 MB) → `ratgeber-hook-720p-ton.mp4` (1280×720, H.264
+CRF 23, AAC 128 kbit/s, 10,8 MB, 1,1 Mbit/s), Mediathek-ID 5934. Standbild auf Kundenwunsch aus dem Abschnitt „S-Tier“ des
+Videos (Sekunde 46,0: Sprecher mit der Karte „S-Tier Videoüberwachung + Live-Alarm & Zentrale 5/5“): `stier_46.0.jpg` →
+Mediathek-ID 5938 (Alternative wäre Sekunde 49,2: Monitor mit Kamerabildern und derselben Karte mit drei Häkchen). Die
+Ratgeber-Seite 5383 hat denselben Rahmen wie die Startseite (Abschnitt „Einleitung + Film“ 34dc7fa → 0a52747 mit Video-Widget
+25dcfcf, bisher Vimeo-Film mit Overlay `image-51.png`). Änderung im Widget 25dcfcf: `video_type` vimeo → hosted, `hosted_url`
+ID 5934, `poster` und `image_overlay` ID 5938, Bezeichnung „Film Einbruchschutz Tier-Ranking (selbst gehostet)“; Play-Symbol,
+Eckenradius und Rahmen unverändert; dazu der Steuerungs-Container für die Handy-Wiedergabe (Container 86e89f7, Widget ef26a27).
+Stand: als Autosave gespeichert, Vorschau fotografiert; Veröffentlichung erst nach Freigabe des Kunden. Werkzeug:
+`tools/video_ratgeber_einbauen.py`.

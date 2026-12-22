@@ -71,6 +71,8 @@ Speicherweg des Elementor-Editors gespeichert. Alle Texte sind native Elementor-
 - `tools/zutritt_griff_beschriftung.py` – Zutrittssystem, Block „Zusätzlich bekommst du“: Element-CSS (Kennung `pv-griff`), mit dem die fünf Beschriftungen zwischen 768 und 1511 px den mit der Breite skalierenden Lottie-Kästchen folgen; ab 1512 px unverändert (18.11.2026)
 - `tools/css404_alle.py` – prüft für alle Seiten mit Desktop- und Handy-UA, ob jede im HTML verlinkte Cache-/Seiten-CSS-Datei lädt, und zeigt das Cache-Datum (22.12.2026; Diagnose der weißen Seiten)
 - `tools/video_kamera_einbauen.py`, `tools/pruefung_video_kamera.py` – Kamera-Seite: Logo im gelben Rahmen durch das selbst gehostete Video ersetzen (nach dem Muster des Startseiten-Videos) und streng prüfen, dass sich sonst nichts ändert (22.12.2026)
+- `tools/video_inline_handy.py` – hängt an einen Seiten-Export den Steuerungs-Container an, der Video-Widgets auf dem Handy im Rahmen statt im Vollbild abspielen lässt (22.12.2026)
+- `tools/video_ratgeber_einbauen.py` – Ratgeber-Seite: Vimeo-Film im Rahmen durch das selbst gehostete Video mit S-Tier-Standbild ersetzen, mit strenger Prüfung (22.12.2026)
 - `tools/zutritt_footer_zeile.py` – Footer-Zeile der Zutrittssystem-Seite (Bewertung + Social-Icons, fest 1400 px) ab Elementor-Breakpoint „Laptop“ (≤ 1440 px) 100 % breit, damit sie auf Tablets und Handys quer nicht seitlich abgeschnitten wird (18.11.2026)
 - `tools/footer_block.py` – Footer je Seite: Zeile „Leistungen“/„Standorte“ mit Links zu allen Seiten und Firmendaten unter dem
   Copyright (17.11.2026)
