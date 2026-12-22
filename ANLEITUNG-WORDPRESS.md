@@ -335,7 +335,7 @@ nicht nur die Hintergrundbilder. Sofortmaßnahme: in der Admin-Leiste „Cache l
 2. Unter „Medien“ „LazyLoad für CSS-Hintergrundbilder“ und bei den Schriften „Schriften automatisch vorladen“ wieder einschalten.
 3. „Änderungen speichern“, danach „Cache leeren und vorladen“ (WP Rocket) und „Purge Varnish cache (All Pages)“ anklicken.
 Mit dem Wiedereinschalten kann auch der Fehler mit den weißen Seiten zurückkommen. Alternativ die Sicherungsdatei von vor der
-Umstellung unter WP Rocket → Werkzeuge importieren; sie setzt alle WP-Rocket-Einstellungen auf den Stand vom 22.12.2026, 20:55 UTC.
+Umstellung unter WP Rocket → Werkzeuge importieren; sie setzt alle WP-Rocket-Einstellungen auf den Stand vom 22.12.2026, unmittelbar vor 21:05 UTC.
 Die Datei hat der Kunde im Chat bekommen; sie enthält Lizenzschlüssel und liegt deshalb nicht in diesem Repository.
 
 ## Suchmaschinen-Felder (03.12.2026): Titel, Meta-Beschreibungen, Alt-Texte, Strukturdaten
