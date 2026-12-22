@@ -321,6 +321,15 @@ Wichtig beim Speichern in Elementor: Nach jedem Speichern einer Seite einmal in 
 vorladen“ (WP Rocket) und „Purge Varnish cache (All Pages)“ anklicken. Sonst zeigen andere Seiten kurzzeitig alte
 Verweise auf CSS-Dateien, die es nicht mehr gibt, und erscheinen ohne Gestaltung (20.11.2026 passiert).
 
+**Wenn Seiten plötzlich weiß und ohne Gestaltung erscheinen (22.12.2026 passiert, ohne dass jemand gespeichert hatte):**
+WP Rocket legt für jede Seite eine umgeschriebene Kopie ihres Seiten-Stylesheets unter `wp-content/cache/background-css/…/post-<ID>.css`
+an (Funktion „LazyLoad für CSS-Hintergrundbilder“) und verlinkt im HTML nur diese Kopie. Bei seiner automatischen
+Cache-Leerung alle 10 Stunden löscht WP Rocket diese Kopien mit, Varnish liefert aber weiter das alte HTML mit dem Verweis
+auf die gelöschte Datei aus → 404 → die Seite verliert ihr komplettes Seiten-Stylesheet (Hintergründe, Spalten, Abstände),
+nicht nur die Hintergrundbilder. Sofortmaßnahme: in der Admin-Leiste „Cache leeren und vorladen“ (WP Rocket) **und**
+„Purge Varnish cache (All Pages)“ anklicken, danach zwei oder drei Seiten im privaten Fenster prüfen. Dauerhaft hilft nur
+eine Einstellungsänderung in WP Rocket (siehe `TECHNIK-CHECK.md`, Abschnitt vom 22.12.2026).
+
 ## Suchmaschinen-Felder (03.12.2026): Titel, Meta-Beschreibungen, Alt-Texte, Strukturdaten
 
 Seit dem 03.12.2026 sind alle Inhaltsseiten auf den Begriff „Sicherheitsfirma“ mit Ortsbezug ausgerichtet, ohne dass sich
@@ -351,6 +360,15 @@ Worauf du achten musst:
 - **Neue Seite `/sicherheitsfirma/` (ID 5797)** ist als Entwurf gespeichert und in keinem Menü. Vor der Veröffentlichung:
   Texte freigeben, Status auf „Veröffentlicht“, danach in der Footer-Liste „Leistungen“ (alle Seiten) verlinken, Cache leeren.
   Ihr FAQ-Akkordeon gibt die FAQ-Strukturdaten selbst aus; im Widget „Strukturierte Daten“ steht deshalb kein FAQPage-Knoten.
+
+## Video auf der Kamera-Seite (22.12.2026): so tauschst du es aus
+
+Auf „Kamera- & Videosicherheit“ steht oben im gelb umrandeten Kasten (Abschnitt „Video und drei Punkte“, Container
+„Video-Rahmen“) das Widget „Video Kameraüberwachung“: Quelle „Selbst gehostet“, Datei `kamera-hook-720p-ton.mp4` aus der
+Mediathek, dazu das Vorschaubild `kamera-hook-poster-2.jpg` unter „Bild-Overlay“ und „Poster“. Es startet erst auf Klick,
+mit Ton und Steuerelementen, genau wie das Video auf der Startseite. Zum Austauschen: neues Video als MP4 (H.264, 1280×720,
+möglichst unter 15 MB) in die Mediathek laden, im Widget unter „Video auswählen“ einsetzen und das Vorschaubild an beiden
+Stellen ersetzen; danach wie immer beide Caches leeren. Das alte Logo liegt weiter in der Mediathek (ID 4479).
 
 ## Nach der Veröffentlichung: Kurzer Check
 

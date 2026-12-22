@@ -1622,3 +1622,83 @@ Cache-/Seiten-CSS-Dateien, alle HTTP 200, keine Fehler.
 Anmeldung scheitert am Captcha) – der Kunde stellt sie selbst oder wartet auf den normalen Crawl. **Abstimmung:** Die
 Parallelsitzung hat während des Laufs nicht gespeichert und den Entwurf `/sicherheitsfirma/` (5797) nicht angefasst; sie bekam
 Speicherzeiten und Ergebnis.
+
+## Weiße Unterseiten ohne Gestaltung: WP-Rocket-Kopie des Seiten-Stylesheets fehlte (22.12.2026)
+
+**Meldung des Kunden:** /zutrittssystem/ und viele Unterseiten mit optischen Fehlern und viel weißem Hintergrund.
+
+**Befund (17:00 UTC, nur lesend):** Jede Seite verlinkt statt ihres Elementor-Stylesheets `uploads/elementor/css/post-<ID>.css`
+die von WP Rocket umgeschriebene Kopie `cache/background-css/1/…/post-<ID>.css` (Funktion „LazyLoad für CSS-Hintergrundbilder“,
+Einstellung `lazyload_css_bg_img` = an). Diese Kopie antwortete auf 33 von 37 geprüften Seitenansichten mit 404 (Desktop- und
+Handy-UA); nur Startseite und Kamera-Seite waren intakt. Damit fehlte den Seiten das komplette Seiten-Stylesheet: keine
+Abschnittshintergründe, keine Spalten, keine Abstände, Überlauf 8 px (Desktop) bzw. 139 px (Handy), 72–90 % weiße Fläche im
+Ganzseiten-Foto gegenüber 0,2 % auf intakten Seiten. Das ausgelieferte HTML stammte vom 18.12.2026 09:25 UTC
+(`wpr_t`-Stempel), seit dem 06.12. hatte niemand eine Seite gespeichert (REST `modified_gmt` aller Seiten geprüft). Ursache ist
+also nicht eine Bearbeitung wie am 20.11., sondern das Zusammenspiel der Cache-Schichten: WP Rocket leert seinen Cache
+automatisch alle 10 Stunden (`purge_cron_interval` = 10) und löscht dabei die background-css-Kopien; Varnish liefert aber
+weiter das alte HTML mit dem Verweis auf die gelöschte Datei aus, weil das WP-Rocket-Add-on für Varnish aus ist
+(`varnish_auto_purge` = aus) und der Preload von WP Rocket die Seiten aus Varnish statt aus WordPress bekommt. Die Datei
+wird deshalb nicht neu erzeugt, bis jemand Varnish leert. Weitere Einstellungen zur Einordnung: `minify_css` an,
+`manual_preload` an, `cache_mobile` nicht gesetzt, Cloudflare aus. Als „fehlgeschlagen“ gemeldete Bilder im ersten
+Browser-Durchlauf waren abgebrochene Lazy-Load-Anfragen beim Schließen des Browsers; alle elf Dateien liefern HTTP 200.
+
+**Sofortmaßnahme 17:09 UTC:** WP Rocket (type=all) und Varnish über die Admin-Leisten-Links geleert (beide 200). Danach
+Prüfung aller 31 Sitemap-Seiten mit Desktop- und Handy-UA: 714 verlinkte Cache-/Seiten-CSS-Dateien, alle HTTP 200, 0 defekt;
+/zutrittssystem/ liefert frisches HTML mit allen elf Stylesheets.
+
+**Bildschirmfotos aller 31 Seiten nach der Leerung (17:10–17:27 UTC, Desktop 1440 px und Handy 390 px, Ganzseite):** weiße
+Fläche auf allen Inhaltsseiten 0,1–0,3 % (vorher 72–90 % auf den defekten Seiten), kein horizontaler Überlauf mehr, keine
+Konsolenfehler außer auf den vier unten genannten Seiten. Impressum, Datenschutz und AGB sind planmäßig weiße Textseiten
+(49–76 %). Die mobile Startseite zeigt im Ganzseitenfoto ab 16 384 px eine weiße Fläche; das ist eine Grenze des
+Foto-Werkzeugs (Chromium), im echten Handy-Fenster sind FAQ und Fußzeile vorhanden (gesondert geprüft). Als „fehlgeschlagen“
+gezählte Bildanfragen sind beim Schließen des Browsers abgebrochene Lazy-Load-Anfragen (Stichprobe: alle liefern 200) und
+der Google-Tag-Manager-Aufruf, den das Prüf-Netz blockiert.
+
+**Fremde Schrift-Verweise auf vier Seiten (Befund 17:20 UTC):** /bienenbuettel/, /bleckede/, /winsen-luhe/ (je acht) und
+/agb/ (zwei) enthielten im `<head>` Zeilen der Form
+`<link crossorigin data-rocket-preload as="font" rel="preload" href="https://195-201-59-44.nip.io////fonts.googleapis.com/css2/xmlrc.php.mu.woff2">`
+(weitere Namen: `xmlrc.php.pub`, `xmlrc.php.up`, `xmlrc.php.th__hello-elementor`, `xmlrc.phtml.*`, `xmlrc.txt.*`) bzw.
+`https://localhot.lhr.rocks/tcc87e686//fonts.googleapis.com/css2/roboto.woff2`. Das Attribut `data-rocket-preload` stammt von
+WP Rockets „Schriften automatisch vorladen“ (`auto_preload_fonts` = an): Die Schriftadressen kommen aus den „vorrangigen
+Elementen“, die ein Beacon-Skript aus Besucher-Browsern an die Website meldet, und werden als Preload-Links ausgegeben. Diese
+Adressen sind keine Schriften, sondern sehen nach gezielten Versuchen aus, WP Rocket zum Abrufen fremder Dateien mit PHP-Namen
+zu bringen (Zielorte laut Namen: Webroot „pub“, mu-plugins „mu“, uploads „up“, Theme „hello-elementor“). Folge auf der
+Website: je vier bis fünf fehlgeschlagene Anfragen an fremde Hosts und ebenso viele Konsolenfehler pro Seitenaufruf; die
+echten Schriften luden normal. Keine der Dateien ist auf der Website vorhanden (HEAD auf `/xmlrc.php`,
+`/wp-content/mu-plugins/xmlrc.php`, `/wp-content/uploads/xmlrc.php` und `.phtml`, `/wp-content/themes/hello-elementor/xmlrc.php`
+→ 404; PHP unter uploads liefert grundsätzlich 403). Der Wordfence-Scan vom 22.12. 05:34 meldet keine unbekannten oder
+veränderten Dateien (25 Hinweise: 24 ausstehende Updates, eine Datei, siehe unten).
+
+**Zusammenhang mit WP Rocket 3.23.5.1:** Für WP Rocket vor 3.24.2 ist eine kritische, aktiv ausgenutzte Lücke veröffentlicht
+(CVE-2026-125812, Codeausführung ohne Anmeldung), die greift, wenn „LazyLoad für CSS-Hintergrundbilder“ oder „Schriften lokal
+hosten“ aktiv ist; hier war die erste Option an, die zweite aus. Vor 3.24.4 ist zusätzlich eine Inhaltseinschleusung gemeldet,
+zu der die obigen Preload-Links passen. Wordfence listet das Update 3.23.5.1 → 3.24.4 als ausstehend. Quellen: Patchstack-
+Datenbank zu WP Rocket (`patchstack.com/database/wordpress/plugin/wp-rocket/vulnerabilities`), Bleeping Computer „Hackers exploit
+critical WordPress WP Rocket flaw to breach sites“.
+
+**Maßnahmen 17:33 UTC:** „Vorrangige Elemente bereinigen“ (WP Rocket, löscht die gemeldeten Beacon-Daten), danach WP Rocket und
+Varnish geleert; alle vier Seiten enthalten mit Desktop- und Handy-UA keine fremden Verweise mehr.
+
+**Wordfence-Hinweis zu `provenexpert.php`:** Wordfence stuft `wp-content/themes/Landeseiten-Child-Theme-main/provenexpert.php`
+als „scheint bösartig oder unsicher“ ein (gefunden beim Scan am 21.12. 17:29). Lesende Prüfung über den Theme-Editor: 157
+Zeilen, der offizielle ProvenExpert-PHP-Schnipsel (Kopfkommentar von ProvenExpert, Abruf von `api_rating_v3.json` per cURL,
+Zwischenspeicher-JSON und Fehlerdatei per `file_put_contents`, Anpassung vom 17.11.2026 zum Entfernen des Product-Schemas). Kein
+`eval`, `base64_decode`, `gzinflate` oder `system`, keine Auswertung von GET/POST. Einstufung: Fehlalarm wegen cURL plus
+Dateischreiben plus Zugangsdaten im Theme. Schönheitsfehler: Zwischenspeicher- und Fehlerdatei landen über
+`dirname($_SERVER['SCRIPT_FILENAME'])` im Webroot (`/provenexpert_….json`, `/provenexpert_error.txt`). Nicht geändert.
+
+**Video auf /kamerasysteme/ (Auftrag vom 22.12.):** hochgeladene Datei „AD1 Kameraüberwachung_Hook 2 _16x9.MP4“ (1920×1080,
+25 fps, 71 s, 80 MB, H.264/AAC) mit ffmpeg nach 1280×720 gewandelt (H.264 CRF 23, AAC 128 kbit/s stereo, faststart):
+`kamera-hook-720p-ton.mp4`, 13,6 MB, 1,5 Mbit/s, Mediathek-ID 5920. Vorschaubild aus Sekunde 12,5: `kamera-hook-poster-2.jpg`
+(1280×720), ID 5921; ein erstes Standbild aus Sekunde 1,5 (ID 5919) wurde nach dem Austausch endgültig gelöscht. Einbau nach
+dem Muster des Startseiten-Videos (Widget 25dcfcf: Vorschaubild mit gelbem Play-Symbol 50 px, Eckenradius 24, Rahmen-Innenabstand
+5 px): im Abschnitt „Video und drei Punkte“ (371b95f) im Rahmen-Container a80975c das Logo-Bild d12f060 durch das Video-Widget
+72047ad ersetzt (`video_type` hosted, `hosted_url` ID 5920, `poster` und `image_overlay` ID 5921, `show_image_overlay` yes,
+Steuerelemente an, kein Autoplay, Ton an beim Abspielen); Rahmen: Innenabstand 40/24 → 5 px rundum, Mindesthöhen 320/240/190 px
+entfernt, Bezeichnung „Logo-Rahmen“ → „Video-Rahmen“. Alles andere unverändert (strenge Prüfung
+`tools/pruefung_video_kamera.py`: nur a80975c und das ersetzte Kind; im Nachexport zusätzlich nur Elementors `htmlCache` des
+Shortcode-Widgets 58f5076 neu erzeugt). Ablauf: Export aus dem Editor 17:18 UTC → Autosave mit Vorschau 17:30 (Desktop: Video
+664×374 px im Rahmen, Handy: 316×178 px) → Veröffentlichung gegen 17:39 UTC → beide Caches geleert → Live-HTML mit Desktop- und
+Handy-UA enthält das Video-Widget, MP4 (`video/mp4`, 13 622 471 Byte, Accept-Ranges) und Vorschaubild liefern 200. Das Logo
+bleibt in der Mediathek (ID 4479) und im LocalBusiness-Schema. Werkzeuge: `tools/video_kamera_einbauen.py`,
+`tools/pruefung_video_kamera.py`; aktueller Export in `elementor/kamera-seite.elements.json`.
