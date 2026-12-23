@@ -1805,5 +1805,14 @@ geleert; 21:08 UTC: 37 Seiten × 2 Geräte ohne fehlende Datei, sechs Stichprobe
 `background-css`, keine automatischen Schrift-Vorladungen. `post-<ID>.css` wird jetzt aus `uploads/elementor/css/` geladen.
 Rückweg: `ANLEITUNG-WORDPRESS.md` oder `AN=lazyload_css_bg_img,auto_preload_fonts node tools/rocket_einstellen.mjs` mit gültiger Sitzung.
 Restrisiko: die verkleinerten Kopien der Essential-Addons-Dateien (`cache/min/1/…/eael-<ID>.css` und `.js`) und `global.css` können
-bei altem Varnish-HTML weiterhin fehlen; das betrifft einzelne Bausteine, nicht die ganze Seite. Abhilfe wäre das Varnish-Add-on
-von WP Rocket (`varnish_auto_purge`), noch nicht freigegeben.
+bei altem Varnish-HTML weiterhin fehlen (Umfang am 23.12. gemessen, siehe nächster Absatz).
+
+**Varnish-Add-on von WP Rocket getestet und wieder ausgeschaltet (Freigabe des Kunden, 23.12.2026, 07:35–07:38 UTC):** Vorher: 74 Seitenabrufe
+mit über 10 Stunden altem Varnish-HTML ohne fehlende Datei; die Umstellung vom 22.12. hat die Nacht überstanden. Test: `varnish_auto_purge` an,
+dann nur WP Rocket geleert → alle fünf Testseiten kamen weiter als alter Varnish-Treffer (Alter über 37 700 s), auch nach 20 Sekunden.
+Das Add-on erreicht den Varnish dieses Servers also nicht; der Grund ist nicht geklärt. In diesem Zustand fehlten je Seite 12 von 38
+Stylesheets, alle unter `cache/min/1/…`: Grundgestaltung des Themes, Schriften, Cookie-Fenster, `global.css`, Slider. Die Einschätzung vom 22.12.,
+es gehe nur um einzelne Bausteine, war zu günstig. Die Seiten waren dadurch rund eine Minute betroffen, danach beide Caches geleert.
+Add-on wieder aus, Einstellungen gleich dem Stand vor dem Test. Folge: Wird NUR WP Rocket geleert (von Hand oder etwa nach
+Plugin-Updates), muss Varnish sofort mitgeleert werden. Dauerhafte Abhilfe wäre, in WP Rocket die Verkleinerung von CSS und JavaScript
+auszuschalten (`minify_css`, `minify_js`), dann verlinken die Seiten nur Originaldateien; Entscheidung des Kunden offen.
