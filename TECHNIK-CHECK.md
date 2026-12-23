@@ -1815,4 +1815,11 @@ Stylesheets, alle unter `cache/min/1/…`: Grundgestaltung des Themes, Schriften
 es gehe nur um einzelne Bausteine, war zu günstig. Die Seiten waren dadurch rund eine Minute betroffen, danach beide Caches geleert.
 Add-on wieder aus, Einstellungen gleich dem Stand vor dem Test. Folge: Wird NUR WP Rocket geleert (von Hand oder etwa nach
 Plugin-Updates), muss Varnish sofort mitgeleert werden. Dauerhafte Abhilfe wäre, in WP Rocket die Verkleinerung von CSS und JavaScript
-auszuschalten (`minify_css`, `minify_js`), dann verlinken die Seiten nur Originaldateien; Entscheidung des Kunden offen.
+auszuschalten (`minify_css`, `minify_js`), dann verlinken die Seiten nur Originaldateien; umgesetzt, siehe nächster Absatz.
+
+**Verkleinerung von CSS und JavaScript in WP Rocket abgeschaltet (Freigabe des Kunden, 23.12.2026, 07:53 UTC):** `minify_css` und `minify_js` von
+an auf aus, sonst nichts geändert (Feldvergleich). Größe der betroffenen 14 Dateien je Seite komprimiert 52 KB → 54 KB. Test: nach dem
+Aufwärmen nur WP Rocket geleert, Varnish lieferte weiter seine gespeicherten Seiten → 37 Seiten × 2 Geräte, 120 Dateien, keine fehlt.
+Eine einzelne Abfrage von /dannenberg/ blieb im ersten Lauf ohne Antwort, dreimal wiederholt je 200 in 0,9 s. Damit hängen die Seiten von
+keiner WP-Rocket-Kopie mehr ab. Nach Änderungen weiter beide Caches leeren, sonst zeigt Varnish noch die alte Fassung.
+Rückweg: `AN=minify_css,minify_js node tools/rocket_einstellen.mjs` oder die Anleitung; danach beide Caches leeren.

@@ -338,6 +338,10 @@ Mit dem Wiedereinschalten kann auch der Fehler mit den weißen Seiten zurückkom
 Umstellung unter WP Rocket → Werkzeuge importieren; sie setzt alle WP-Rocket-Einstellungen auf den Stand vom 22.12.2026, unmittelbar vor 21:05 UTC.
 Die Datei hat der Kunde im Chat bekommen; sie enthält Lizenzschlüssel und liegt deshalb nicht in diesem Repository.
 
+**Zweite Umstellung vom 23.12.2026 rückgängig machen:** Unter WP Rocket → Dateioptimierung „CSS-Dateien verkleinern“ und „JavaScript-Dateien
+verkleinern“ wieder einschalten, speichern und beide Caches leeren. Dann können Schriften und Grundgestaltung aber wieder fehlen, sobald
+nur WP Rocket geleert wird. Das Varnish-Add-on von WP Rocket hilft auf diesem Server nicht (getestet am 23.12.2026).
+
 ## Suchmaschinen-Felder (03.12.2026): Titel, Meta-Beschreibungen, Alt-Texte, Strukturdaten
 
 Seit dem 03.12.2026 sind alle Inhaltsseiten auf den Begriff „Sicherheitsfirma“ mit Ortsbezug ausgerichtet, ohne dass sich
